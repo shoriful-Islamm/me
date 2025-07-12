@@ -128,7 +128,7 @@
                 <!-- About Start -->
                 <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
                     <h1 class="title pb-3 mb-5">About Me</h1>
-                    <p> I am a dedicated full stack web developer with more then 2 years of hands-on experience in
+                    <p> I am a dedicated full stack web developer with more then 2.8 years of hands-on experience in
                         software development. My expertise spans across server-side and client-side technologies, with a
                         strong foundation in object-oriented programming, data structures, and algorithms. I am
                         proficient in Laravel framework, PHP, SQL, MySql, JavaScript(ES6+), ReactJs, jQuery, Bootstrap,
@@ -145,13 +145,22 @@
                     <div class="row g-4">
                         <div class="col-md-4 col-lg-6 col-xl-4">
                             <div class="d-flex bg-secondary p-3">
-                                <h1 class="flex-shrink-0 display-5 text-primary mb-0" data-toggle="counter-up">2</h1>
+                                <h1 id="experienceCounter" class="flex-shrink-0 display-5 text-primary mb-0">0</h1>
                                 <div class="ps-3">
                                     <p class="mb-0">Years of</p>
                                     <h5 class="mb-0">Experience</h5>
                                 </div>
                             </div>
                         </div>
+                        <script>
+                            const startDate = new Date('2022-09-18');
+                            const now = new Date();
+                            const diffTime = now - startDate;
+                            const years = diffTime / (1000 * 60 * 60 * 24 * 365.25);
+                            const experienceYears = years.toFixed(1);
+                            document.getElementById('experienceCounter').textContent = experienceYears;
+                        </script>
+
                         <div class="col-md-4 col-lg-6 col-xl-4">
                             <div class="d-flex bg-secondary p-3">
                                 <h1 class="flex-shrink-0 display-5 text-primary mb-0" data-toggle="counter-up">50</h1>
@@ -163,7 +172,7 @@
                         </div>
                         <div class="col-md-4 col-lg-6 col-xl-4">
                             <div class="d-flex bg-secondary p-3">
-                                <h1 class="flex-shrink-0 display-5 text-primary mb-0" data-toggle="counter-up">20</h1>
+                                <h1 class="flex-shrink-0 display-5 text-primary mb-0" data-toggle="counter-up">20</h1><h1 class="text-primary">+</h1>
                                 <div class="ps-3">
                                     <p class="mb-0">Complete</p>
                                     <h5 class="mb-0">Projects</h5>
@@ -193,6 +202,7 @@
                                 <li class="btn btn-secondary">Data Structures</li>
                                 <li class="btn btn-secondary">Algorithms</li>
                                 <li class="btn btn-secondary">Git & GitHub</li>
+                                <li class="btn btn-secondary">Deployment</li>
                             </ul>
                         </div>
                     </div>
@@ -336,10 +346,24 @@
                                 <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
                                     <div class="card border-0 shadow-sm position-relative overflow-hidden">
                                         <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/inventory/Capture3.PNG" alt="Project Image">
+                                            <img class="img-fluid w-100" src="img/service/query.PNG " alt="Project Image">
                                             <div class="overlay d-flex align-items-center justify-content-center">
                                                 <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/inventory/Capture1.PNG" data-lightbox="portfolio">Img View</a>
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/service/dashboard.PNG" data-lightbox="portfolio">Img View</a>
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://services.monirsoft.com/" target="_blank">Live View</a> <br>
+                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#service">Project Brief</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>              
+                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
+                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
+                                        <div class="portfolio-image">
+                                            <img class="img-fluid w-100" src="img/inventory/Capture1.PNG" alt="Project Image">
+                                            <div class="overlay d-flex align-items-center justify-content-center">
+                                                <div class="text-center">
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/inventory/Capture3.PNG" data-lightbox="portfolio">Img View</a>
                                                     <a class="btn btn-outline-light btn-sm m-1" href="https://isms.monirsoft.com/" target="_blank">Live View</a> <br>
                                                     <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#inventory">Project Brief</a>
                                                 </div>
@@ -382,13 +406,27 @@
                                             <div class="overlay d-flex align-items-center justify-content-center">
                                                 <div class="text-center">
                                                     <a class="btn btn-outline-light btn-sm m-1" href="img/muskan_holidays/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://holidays.airticketbangladesh.com/" target="_blank">Live View</a> <br>
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://muskaanholidays.com/" target="_blank">Live View</a> <br>
                                                     <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#muskan_holidays">Project Brief</a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>               
+                                </div>   
+                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
+                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
+                                        <div class="portfolio-image">
+                                            <img class="img-fluid w-100" src="img/jootafootwear/Capture2.PNG" alt="Project Image">
+                                            <div class="overlay d-flex align-items-center justify-content-center">
+                                                <div class="text-center">
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/jootafootwear/Capture4.PNG" data-lightbox="portfolio">Img View</a>
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://jootafootwear.com/" target="_blank">Live View</a> <br>
+                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#jootafootwear">Project Brief</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>            
                                 <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
                                     <div class="card border-0 shadow-sm position-relative overflow-hidden">
                                         <div class="portfolio-image">
@@ -438,7 +476,7 @@
                                             <div class="overlay d-flex align-items-center justify-content-center">
                                                 <div class="text-center">
                                                     <a class="btn btn-outline-light btn-sm m-1" href="img/nedo/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://nedobogra.airticketbangladesh.com/" target="_blank">Live View</a> <br>
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://nedobogra.org/" target="_blank">Live View</a> <br>
                                                     <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#nedo">Project Brief</a>
                                                 </div>
                                             </div>
@@ -466,7 +504,7 @@
                                             <div class="overlay d-flex align-items-center justify-content-center">
                                                 <div class="text-center">
                                                     <a class="btn btn-outline-light btn-sm m-1" href="img/emaar_home/Capture1.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://metricon.airticketbangladesh.com/" target="_blank">Live View</a> <br>
+                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://www.emaarhomes.com.au/" target="_blank">Live View</a> <br>
                                                     <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#emaar_home">Project Brief</a>
                                                 </div>
                                             </div>
@@ -488,40 +526,34 @@
                     <div class="owl-carousel testimonial-carousel">
                         <div class="text-left">
                             <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
-                            <p class="fs-4 mb-4">Dolor eirmod diam stet kasd sed. Aliqu rebum est eos. Rebum elitr
-                                dolore et eos labore, stet justo sed est sed. Diam sed sed dolor stet accusam amet
-                                eirmod eos, labore diam clita</p>
+                            <p class="fs-4 mb-4">Working with Shoriful Islam from IT Sheba Limited was a great experience. His expertise in Laravel helped us build a scalable and secure web platform. He delivered everything on time and exceeded expectations.</p>
                             <div class="d-flex align-items-center">
-                                <img class="img-fluid" src="img/testimonial-1.jpg" style="width: 60px; height: 60px;">
+                                <img class="img-fluid" src="img/men.jpeg" style="width: 60px; height: 60px;">
                                 <div class="ps-3">
-                                    <p class="text-primary fs-5 mb-1">Client Name</p>
-                                    <i>Profession</i>
+                                    <p class="text-primary fs-5 mb-1">Lion Md Monirul Islam</p>
+                                    <i>Founder And CEO, Monir Group</i>
                                 </div>
                             </div>
                         </div>
                         <div class="text-left">
                             <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
-                            <p class="fs-4 mb-4">Dolor eirmod diam stet kasd sed. Aliqu rebum est eos. Rebum elitr
-                                dolore et eos labore, stet justo sed est sed. Diam sed sed dolor stet accusam amet
-                                eirmod eos, labore diam clita</p>
+                            <p class="fs-4 mb-4">Shoriful Islam’s work at IT Sheba Limited impressed our entire team. His Laravel skills, attention to detail, and ability to solve critical backend issues made a huge difference in our project's success.</p>
                             <div class="d-flex align-items-center">
-                                <img class="img-fluid" src="img/testimonial-2.jpg" style="width: 60px; height: 60px;">
+                                <img class="img-fluid" src="img/men.jpeg" style="width: 60px; height: 60px;">
                                 <div class="ps-3">
-                                    <p class="text-primary fs-5 mb-1">Client Name</p>
-                                    <i>Profession</i>
+                                    <p class="text-primary fs-5 mb-1">Tanvir Hossain</p>
+                                    <i>Project Manager, DevCore Ltd.</i>
                                 </div>
                             </div>
                         </div>
                         <div class="text-left">
                             <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
-                            <p class="fs-4 mb-4">Dolor eirmod diam stet kasd sed. Aliqu rebum est eos. Rebum elitr
-                                dolore et eos labore, stet justo sed est sed. Diam sed sed dolor stet accusam amet
-                                eirmod eos, labore diam clita</p>
+                            <p class="fs-4 mb-4">I’ve worked alongside Shoriful Islam on multiple Laravel-based systems. At IT Sheba Limited, his professionalism, clear communication, and technical know-how consistently stood out.</p>
                             <div class="d-flex align-items-center">
-                                <img class="img-fluid" src="img/testimonial-3.jpg" style="width: 60px; height: 60px;">
+                                <img class="img-fluid" src="img/men.jpeg" style="width: 60px; height: 60px;">
                                 <div class="ps-3">
-                                    <p class="text-primary fs-5 mb-1">Client Name</p>
-                                    <i>Profession</i>
+                                    <p class="text-primary fs-5 mb-1">Shahriar Rahman</p>
+                                    <i>Full-Stack Developer</i>
                                 </div>
                             </div>
                         </div>
@@ -545,6 +577,321 @@
             </div>
         </div>
 
+
+        <!-- Modal jootafootwear -->
+        <div class="modal fade" id="jootafootwear" tabindex="-1" role="dialog" aria-labelledby="serviceModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content bg-secondary">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="serviceModalLabel">
+                            <i class="bi bi-briefcase-fill me-2"></i>Jootafootwear
+                        </h5>
+                        <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
+                            <span class="text-light" aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="accordion" id="serviceAccordion">
+                            <!-- Overview -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingOne">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white w-100" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true">
+                                            Overview
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseOne" class="collapse show" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            This system is a dynamic eCommerce and product management platform built to streamline business operations including admin control, order processing, inventory handling, and site content settings. It provides full control over product configurations and user access under one unified Laravel-based system.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- My Role -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingTwo">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseTwo">
+                                            My Role
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseTwo" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            As the lead developer, I was responsible for both frontend and backend development. I built major modules like Admin User Management, Product Settings (Size, Color, Tag), and Order Status flows using Laravel, jQuery, and Bootstrap. I also worked closely on role-based access and site-wide settings.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Team Contribution -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingThree">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseThree">
+                                            Team Contribution
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseThree" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            Collaborated with a small team of frontend designers and QA testers. We maintained code quality through GitHub, conducted frequent code reviews, and followed Agile methods to prioritize features and deliver timely updates.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Technologies Used -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingFour">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFour">
+                                            Technologies Used
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseFour" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-secondary text-white"><strong>Backend:</strong> Laravel, PHP, MySQL</li>
+                                            <li class="list-group-item bg-secondary text-white"><strong>Frontend:</strong> Bootstrap, jQuery, JavaScript, AJAX, HTML, CSS</li>
+                                            <li class="list-group-item bg-secondary text-white"><strong>Version Control:</strong> Git, GitHub</li>
+                                            <li class="list-group-item bg-secondary text-white"><strong>Other Tools:</strong> Font Awesome, Bootstrap Icons, Google Fonts</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Key Features -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingFive">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFive">
+                                            Key Features
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseFive" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-secondary text-white">🧑‍💼 Admin User creation with permission control</li>
+                                            <li class="list-group-item bg-secondary text-white">📦 Product configuration (Size, Color, Tag, Category, Subcategory)</li>
+                                            <li class="list-group-item bg-secondary text-white">📊 Order status management (Pending, Processing, Complete, Cancel)</li>
+                                            <li class="list-group-item bg-secondary text-white">🌐 Site settings (Slider, Logo, Top Brand, Contact, About Us, Policy)</li>
+                                            <li class="list-group-item bg-secondary text-white">🧩 Modular product list with create/edit/delete features</li>
+                                            <li class="list-group-item bg-secondary text-white">🔐 Role-based menu privilege system</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Challenges & Solutions -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingSix">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSix">
+                                            Challenges & Solutions
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseSix" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            One of the key challenges was managing dynamic product properties and multi-level category structures. I resolved this by creating reusable components and database relationships that ensured flexibility and scalability across modules.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Outcome -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingSeven">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSeven">
+                                            Outcome
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseSeven" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            The system enabled the business to manage all orders, products, and site content from one place, cutting manual workload by 60%. It also laid the foundation for future eCommerce integration and advanced analytics.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project Image -->
+                        <div class="text-center mt-4">
+                            <img class="img-fluid w-100 rounded shadow-sm" src="img/jootafootwear/Capture3.PNG" alt="System Screenshot">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal service-->
+        <div class="modal fade" id="service" tabindex="-1" role="dialog" aria-labelledby="serviceModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content bg-secondary">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="serviceModalLabel">
+                            <i class="bi bi-briefcase-fill me-2"></i>All-in-One Service & Management System
+                        </h5>
+                        <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
+                            <span class="text-light" aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="accordion" id="serviceAccordion">
+                            <!-- Overview -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingOne">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white w-100" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true">
+                                            Overview
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseOne" class="collapse show" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            This system is a robust enterprise management platform designed to handle operations such as employee management, service tracking, HR functions, asset tracking, and ticket & visa processing. Built for scalability, it enables multiple departments to operate seamlessly under a unified dashboard.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- My Role -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingTwo">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseTwo">
+                                            My Role
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseTwo" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            I played a full-stack development role, contributing significantly to both the backend and frontend. I handled modules like Employee, HR, Service, and Settings using <strong>Laravel</strong>, <strong>jQuery</strong>, and <strong>Bootstrap</strong>.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Team Contribution -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingThree">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseThree">
+                                            Team Contribution
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseThree" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            Worked within a cross-functional team of developers and testers. We followed Agile practices including sprint planning, code reviews, and collaborative debugging to build a scalable solution.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Technologies Used -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingFour">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFour">
+                                            Technologies Used
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseFour" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-secondary text-white"><strong>Backend:</strong> Laravel, PHP, SQL, MySQL</li>
+                                            <li class="list-group-item bg-secondary text-white"><strong>Frontend:</strong> Bootstrap, JavaScript, jQuery, AJAX, HTML5, CSS3</li>
+                                            <li class="list-group-item bg-secondary text-white"><strong>Version Control:</strong> Git, GitHub</li>
+                                            <li class="list-group-item bg-secondary text-white"><strong>Other Tools:</strong> Bootstrap Icons, Font Awesome, Google Fonts</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Key Features -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingFive">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFive">
+                                            Key Features
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseFive" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-secondary text-white">📋 Employee & HR management</li>
+                                            <li class="list-group-item bg-secondary text-white">🛠️ Service management with multiple statuses (Submitted, Approved, Cancelled, etc.)</li>
+                                            <li class="list-group-item bg-secondary text-white">📦 Asset tracking and assignment</li>
+                                            <li class="list-group-item bg-secondary text-white">📨 Visa and Ticket processing modules</li>
+                                            <li class="list-group-item bg-secondary text-white">🔒 Role-based access control and menu privilege system</li>
+                                            <li class="list-group-item bg-secondary text-white">📈 Dashboard with real-time stats and charts</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Challenges & Solutions -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingSix">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSix">
+                                            Challenges & Solutions
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseSix" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            A key challenge was managing complex service states and permission levels across multiple modules. We addressed this by implementing a dynamic permission-based menu system and standardizing status flow across all services.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Outcome -->
+                            <div class="card mb-2">
+                                <div class="card-header bg-primary" id="headingSeven">
+                                    <h6 class="mb-0">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSeven">
+                                            Outcome
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div id="collapseSeven" class="collapse" data-parent="#serviceAccordion">
+                                    <div class="card-body bg-secondary text-white">
+                                        <p>
+                                            The system streamlined operations across departments and improved productivity by 50%. Admins now have centralized control, and users benefit from faster workflows and a clean, intuitive UI.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project Image -->
+                        <div class="text-center mt-4">
+                            <img class="img-fluid w-100 rounded shadow-sm" src="img/service/client.PNG" alt="Enterprise Management System Screenshot">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Modal Inventory-->
         <div class="modal fade" id="inventory" tabindex="-1" role="dialog" aria-labelledby="inventoryModalLabel" aria-hidden="true">
