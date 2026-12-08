@@ -92,7 +92,7 @@
         </style>
 </head>
 
-<body>
+<body id="page-top">
     <div id="spinner"
         class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
@@ -105,21 +105,25 @@
             
             <div class="col-lg-4 sticky-lg-top vh-100">
                 <div class="d-flex flex-column h-100 text-center overflow-auto shadow">
-                    <img class="w-100 img-fluid mb-4" src="img/shoriful.png" alt="Image">
-                    <h1 class="text-primary mt-2">Shoriful Islam</h1>
-                    <div class="mb-4" style="height: 22px;">
-                        <h4 class="typed-text-output d-inline-block text-light"></h4>
-                        <div class="typed-text d-none">Software Engineer, Web Developer, PHP-Laravel Developer</div>
+                    <div class="profile-identity">
+                        <div class="profile-portrait">
+                            <img src="img/shoriful.png" width="500" height="500" alt="Portrait of Shoriful Islam">
+                        </div>
+                        <h1 class="profile-name">Shoriful <em>Islam</em></h1>
                     </div>
+                    <p class="profile-role mb-4">
+                        <span class="profile-role-text" aria-hidden="true"><span class="typed-text-output">Software Engineer</span></span>
+                        <span class="typed-text visually-hidden">Software Engineer, Web Developer, PHP-Laravel Developer</span>
+                    </p>
                     <div class="d-flex justify-content-center mt-auto mb-3">
-                        <a class="btn btn-secondary btn-square mx-1" href="https://github.com/shoriful-Islamm" target="_blank"><i class="fab fa-github"></i></a>
-                        <a class="btn btn-secondary btn-square mx-1" href="https://www.linkedin.com/in/shoriful-islam-66b9211a7" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                        <a class="btn btn-secondary btn-square mx-1" href="https://www.facebook.com/shoriful.mee" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a class="social-link btn btn-secondary btn-square mx-1" href="https://github.com/shoriful-Islamm" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                        <a class="social-link btn btn-secondary btn-square mx-1" href="https://www.linkedin.com/in/shoriful-islam-66b9211a7" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a class="social-link btn btn-secondary btn-square mx-1" href="https://www.facebook.com/shoriful.mee" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                         <!-- <a class="btn btn-secondary btn-square mx-1" href="#" target="_blank"><i class="fab fa-instagram"></i></a> -->
                     </div>
-                    <div class="d-flex align-items-end justify-content-between border-top">
-                        <a href="img/curriculum vitae.pdf" class="btn w-50 border-end" target="_blank">Download CV</a>
-                        <a href="#portfolio" class="btn w-50 btn-scroll">Portfolio</a>
+                    <div class="profile-actions d-flex align-items-end justify-content-between border-top">
+                        <a href="img/curriculum vitae.pdf" class="btn w-50 border-end" download><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>
+                        <a href="#portfolio" class="btn w-50 btn-scroll"><i class="fas fa-briefcase" aria-hidden="true"></i> Portfolio</a>
                     </div>
                 </div>
             </div>
@@ -128,8 +132,8 @@
                 <!-- About Start -->
                 <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
                     <h1 class="title pb-3 mb-5">About Me</h1>
-                    <p> I am a dedicated full stack web developer with more then 2.8 years of hands-on experience in
-                        software development. My expertise spans across server-side and client-side technologies, with a
+                    <p>I build inventory, sales, and service management applications with PHP and Laravel.
+                        My expertise spans across server-side and client-side technologies, with a
                         strong foundation in object-oriented programming, data structures, and algorithms. I am
                         proficient in Laravel framework, PHP, SQL, MySql, JavaScript(ES6+), ReactJs, jQuery, Bootstrap,
                         CSS3,
@@ -145,20 +149,19 @@
                     <div class="row g-4">
                         <div class="col-md-4 col-lg-6 col-xl-4">
                             <div class="d-flex bg-secondary p-3">
-                                <h1 id="experienceCounter" class="flex-shrink-0 display-5 text-primary mb-0">0</h1>
-                                <div class="ps-3">
-                                    <p class="mb-0">Years of</p>
-                                    <h5 class="mb-0">Experience</h5>
-                                </div>
+                                <span id="experienceCounter" class="flex-shrink-0 display-5 text-primary mb-0">4+</span>
+                                <span class="ps-3 align-self-center">Years of experience</span>
                             </div>
                         </div>
                         <script>
-                            const startDate = new Date('2022-09-18');
-                            const now = new Date();
-                            const diffTime = now - startDate;
-                            const years = diffTime / (1000 * 60 * 60 * 24 * 365.25);
-                            const experienceYears = years.toFixed(1);
-                            document.getElementById('experienceCounter').textContent = experienceYears;
+                            {
+                                const startDate = new Date(2022, 8, 18);
+                                const today = new Date();
+                                const anniversary = new Date(today.getFullYear(), startDate.getMonth(), startDate.getDate());
+                                let years = today.getFullYear() - startDate.getFullYear();
+                                if (today < anniversary) years--;
+                                document.getElementById('experienceCounter').textContent = years + '+';
+                            }
                         </script>
 
                         <div class="col-md-4 col-lg-6 col-xl-4">
@@ -184,153 +187,81 @@
 
                 <!-- Skills Start -->
                 <section class="py-4 border-bottom wow fadeInUp" data-wow-delay="0.1s">
-                    <h1 class="title pb-3 mb-5">Skills</h1>
-                    <div class="row">
-                        <div class="col-12 text-center mb-2">
-                            <ul class="list-inline mb-4">
-                                <li class="btn btn-secondary">Laravel</li>
-                                <li class="btn btn-secondary">PHP</li>
-                                <li class="btn btn-secondary">OOP</li>
-                                <li class="btn btn-secondary">MySql</li>
-                                <li class="btn btn-secondary">JavaScript</li>
-                                <li class="btn btn-secondary">ReactJs</li>
-                                <li class="btn btn-secondary">jQuery</li>
-                                <li class="btn btn-secondary">Bootstrap</li>
-                                <li class="btn btn-secondary">CSS3</li>
-                                <li class="btn btn-secondary">HTML5</li>
-                                <li class="btn btn-secondary">Rest APIs</li>
-                                <li class="btn btn-secondary">Data Structures</li>
-                                <li class="btn btn-secondary">Algorithms</li>
-                                <li class="btn btn-secondary">Git & GitHub</li>
-                                <li class="btn btn-secondary">Deployment</li>
-                            </ul>
-                        </div>
-                    </div>
+                    <h1 class="title pb-3 mb-4">Skills</h1>
+                    <ul class="skills-list">
+                        <li>Laravel</li>
+                        <li>PHP</li>
+                        <li>OOP</li>
+                        <li>MySql</li>
+                        <li>JavaScript</li>
+                        <li>ReactJs</li>
+                        <li>jQuery</li>
+                        <li>Bootstrap</li>
+                        <li>CSS3</li>
+                        <li>HTML5</li>
+                        <li>Rest APIs</li>
+                        <li>Data Structures</li>
+                        <li>Algorithms</li>
+                        <li>Git & GitHub</li>
+                        <li>Deployment</li>
+                    </ul>
                 </section>
                 <!-- Skills End -->
                 
                 <!-- Start Resume Section -->
-                <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
-                    <!-- <h1 class="title pb-3 mb-5">Portfolio</h1> -->
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="row">
-                                <div class="col-12 text-center mb-2">
-                                    <!-- Renamed ID to avoid conflict -->
-                                    <ul class="list-inline mb-4" id="resume-filters">
-                                        <li class="btn btn-secondary active" data-target=".education" onclick="filterItems(event, 'education', 'resume')"><i class="fas fa-user-graduate"></i> Education</li>
-                                        <li class="btn btn-secondary" data-target=".experience" onclick="filterItems(event, 'experience', 'resume')"><i class="fa fa-laptop-code me-2"></i> Experience</li>
-                                        <li class="btn btn-secondary" data-target=".contact" onclick="filterItems(event, 'contact', 'resume')"> <i class="fas fa-address-book"></i> Contact</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="row resume-container"> 
-                                <div class="col-md-10 mb-4 resume-item education">
-                                    <div class="border-start border-2 border-light pt-2 ps-5">
-                                        <!-- Education Item -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Bachelor of Science in Computer Science & Engineering</h5>
-                                            <p class="mb-2">Daffodil International University | <small>2016 - 2020</small></p>
-                                            <p>GPA- 3.41 out of 4</p>
-                                        </div>
-                                        <!-- Higher Secondary Item -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Higher Secondary School Certificate</h5>
-                                            <p class="mb-2">College of Finance & Management | <small>2014 - 2016</small></p>
-                                            <p>GPA- 4.00 out of 5</p>
-                                        </div>
-                                        <!-- Secondary School Item -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Secondary School Certificate</h5>
-                                            <p class="mb-2">Baghutia Omar Ali High School | <small>2009 - 2014</small></p>
-                                            <p>GPA- 4.19 out of 5</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-10 mb-4 resume-item experience d-none">
-                                    <div class="border-start border-2 border-light pt-2 ps-5">
-                                        <!-- Experience Item -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Software Engineer</h5>
-                                            <p class="mb-2"><em>IT Sheba Limited, Dhaka, Bangladesh</em> <br><small>September 2022 – Present</small></p>
-                                        </div>
-                                        <!-- Job Responsibilities -->
-                                        <div class="position-relative">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <p>Collaborating with the business stakeholders to capture requirements and deliver as per the specifications.</p>
-                                        </div>
-                                        <div class="position-relative">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <p>Worked on full-stack development using Laravel framework, JavaScript, Blade templates, and others.</p>
-                                        </div>
-                                        <div class="position-relative">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <p>Collaborated with senior developers to design and develop robust and scalable web applications using Laravel framework.</p>
-                                        </div>
-                                        <div class="position-relative">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <p>Improved database performance by optimizing SQL queries and schema design.</p>
-                                        </div>
-                                        <div class="position-relative">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <p>Participated in daily stand-up meetings, contributing insights and ideas to enhance project efficiency and functionality.</p>
-                                        </div>
-                                        <div class="position-relative">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <p>Implemented software enhancements and updates based on client feedback and changing market demands.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-10 mb-4 resume-item contact d-none">
-                                    <div class="border-start border-2 border-light pt-2 ps-5">
-                                        <!-- Contact Item -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Email</h5>
-                                            <p class="mb-2">Shoriful.swe@gmail.com</p>
-                                            <p>Feel free to reach out to me via email for any queries.</p>
-                                        </div>
-                                        <!-- Phone Number -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Phone No</h5>
-                                            <p class="mb-2">01781227798</p>
-                                            <p>You can also call for any inquiry or collaboration opportunity.</p>
-                                        </div>
-                                        <!-- Social Media Links -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Get In Touch</h5>
-                                            <p class="mb-2">
-                                                <div class="d-flex justify-content-left mt-auto mb-3">
-                                                    <a class="btn btn-secondary btn-square mx-1" href="https://github.com/shoriful-Islamm" target="_blank"><i class="fab fa-github"></i></a>
-                                                    <a class="btn btn-secondary btn-square mx-1" href="https://www.linkedin.com/in/shoriful-islam-66b9211a7" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                                                    <a class="btn btn-secondary btn-square mx-1" href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                                                    <a class="btn btn-secondary btn-square mx-1" href="#" target="_blank"><i class="fab fa-instagram"></i></a>
-                                                </div>
-                                            </p>
-                                            <p>Connect with me on social media or send a message for more information.</p>
-                                        </div>
-                                        <!-- Curriculum Vitae -->
-                                        <div class="position-relative mb-4">
-                                            <span class="bi bi-arrow-right fs-4 text-light position-absolute" style="top: -5px; left: -50px;"></span>
-                                            <h5 class="mb-1">Curriculum Vitae</h5>
-                                            <p class="mb-2">
-                                                <div class="d-flex justify-content-left">
-                                                    <a href="img/curriculum vitae.pdf" class="btn btn-secondary w-50" target="_blank">Download CV</a>
-                                                </div>
-                                            </p>
-                                            <p>Click the button above to download my CV and learn more about me.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <section id="resume" class="py-5 border-bottom wow fadeInUp" aria-label="R&eacute;sum&eacute;" data-wow-delay="0.1s">
+                    <div class="resume-tabs" role="tablist" aria-label="R&eacute;sum&eacute; sections">
+                        <button type="button" id="tab-education" role="tab" aria-controls="resume-education" aria-selected="true">Education</button>
+                        <button type="button" id="tab-experience" role="tab" aria-controls="resume-experience" aria-selected="false" tabindex="-1">Experience</button>
+                        <button type="button" id="tab-contact" role="tab" aria-controls="resume-contact" aria-selected="false" tabindex="-1">Contact</button>
+                    </div>
+                    <div class="resume-panel" id="resume-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0">
+                        <ol class="resume-timeline">
+                            <li>
+                                <span class="resume-date">2016 &ndash; 2020</span>
+                                <h3>Bachelor of Science in Computer Science & Engineering</h3>
+                                <p>Daffodil International University</p>
+                                <small>GPA 3.41 / 4</small>
+                            </li>
+                            <li>
+                                <span class="resume-date">2014 &ndash; 2016</span>
+                                <h3>Higher Secondary School Certificate</h3>
+                                <p>College of Finance & Management</p>
+                                <small>GPA 4.00 / 5</small>
+                            </li>
+                            <li>
+                                <span class="resume-date">2009 &ndash; 2014</span>
+                                <h3>Secondary School Certificate</h3>
+                                <p>Baghutia Omar Ali High School</p>
+                                <small>GPA 4.19 / 5</small>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="resume-panel" id="resume-experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="0" hidden>
+                        <article class="resume-job">
+                            <span class="resume-date">September 2022 &ndash; Present</span>
+                            <h3>Software Engineer</h3>
+                            <p>IT Sheba Limited &middot; Dhaka, Bangladesh</p>
+                            <ul>
+                                <li>Collaborating with the business stakeholders to capture requirements and deliver as per the specifications.</li>
+                                <li>Worked on full-stack development using Laravel framework, JavaScript, Blade templates, and others.</li>
+                                <li>Collaborated with senior developers to design and develop robust and scalable web applications using Laravel framework.</li>
+                                <li>Improved database performance by optimizing SQL queries and schema design.</li>
+                                <li>Participated in daily stand-up meetings, contributing insights and ideas to enhance project efficiency and functionality.</li>
+                                <li>Implemented software enhancements and updates based on client feedback and changing market demands.</li>
+                            </ul>
+                        </article>
+                    </div>
+                    <div class="resume-panel" id="resume-contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="0" hidden>
+                        <div class="resume-contact-grid">
+                            <a href="mailto:Shoriful.swe@gmail.com"><span>Email</span><strong>Shoriful.swe@gmail.com</strong></a>
+                            <a href="tel:+8801781227798"><span>Phone</span><strong>01781227798</strong></a>
+                        </div>
+                        <div class="resume-links">
+                            <a href="img/curriculum vitae.pdf" download>Download CV <span aria-hidden="true">&darr;</span></a>
+                            <a href="https://github.com/shoriful-Islamm" target="_blank" rel="noopener">GitHub</a>
+                            <a href="https://www.linkedin.com/in/shoriful-islam-66b9211a7" target="_blank" rel="noopener">LinkedIn</a>
+                            <a href="https://www.facebook.com/shoriful.mee" target="_blank" rel="noopener">Facebook</a>
                         </div>
                     </div>
                 </section>
@@ -338,239 +269,227 @@
 
                 <!-- Start Portfolio Section -->
                 <section class="py-5 border-bottom wow fadeInUp" id="portfolio" data-wow-delay="0.1s">
-                    <h1 class="title pb-3 mb-5 text-left">Portfolio</h1>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="row portfolio-container">
-
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/service/query.PNG " alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/service/dashboard.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://services.monirsoft.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#service">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>              
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/inventory/Capture1.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/inventory/Capture3.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://isms.monirsoft.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#inventory">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>              
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/umrah_sheba/Capture3.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/umrah_sheba/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://umrahsheba.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#umrah_sheba">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>              
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/tele_market/Capture2.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/tele_market/Capture3.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://tele-marketing.monirsoft.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#tele_market">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                    <div class="work-heading">
+                        <h1 class="title pb-3 mb-0">Portfolio</h1>
+                        <a href="https://github.com/shoriful-Islamm" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">&#8599;</span></a>
+                    </div>
+                    <div class="work-grid">
+                        <article class="work-card">
+                            <a class="work-preview" href="img/service/dashboard.png" data-lightbox="portfolio" data-title="Service Management" aria-label="View Service Management screenshot">
+                                <img src="img/service/query.PNG" loading="lazy" alt="Service Management website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Business software</p>
+                                <h5>Service Management</h5>
+                                <p class="small">I developed employee, HR, and service modules using Laravel and jQuery.</p>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#service">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://services.monirsoft.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
                                 </div>
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/muskan_holidays/Capture3.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/muskan_holidays/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://muskaanholidays.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#muskan_holidays">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>   
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/jootafootwear/Capture2.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/jootafootwear/Capture4.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://jootafootwear.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#jootafootwear">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>            
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/atoztour/Capture3.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/atoztour/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://atoztour.net/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#atoztour">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>                           
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/high_school/Capture3.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/high_school/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="http://bcbhs.airticketbangladesh.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#high_school">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>                           
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/mrkohinoor/Capture3.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/mrkohinoor/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://www.mrkohinoorenterprise.com/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#mrkohinoor">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>                           
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/nedo/Capture3.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/nedo/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://nedobogra.org/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#nedo">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>                           
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/hdpsbd/Capture3.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/hdpsbd/Capture2.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://hdpsbd.org/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#hdpsbd">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>                           
-                                <div class="col-md-6 col-lg-6 mb-4 portfolio-item">
-                                    <div class="card border-0 shadow-sm position-relative overflow-hidden">
-                                        <div class="portfolio-image">
-                                            <img class="img-fluid w-100" src="img/emaar_home/Capture2.PNG" alt="Project Image">
-                                            <div class="overlay d-flex align-items-center justify-content-center">
-                                                <div class="text-center">
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="img/emaar_home/Capture1.PNG" data-lightbox="portfolio">Img View</a>
-                                                    <a class="btn btn-outline-light btn-sm m-1" href="https://www.emaarhomes.com.au/" target="_blank">Live View</a> <br>
-                                                    <a class="btn btn-outline-light btn-sm m-1" data-toggle="modal" data-target="#emaar_home">Project Brief</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>                           
                             </div>
-                            <div class="text-center">
-                                <a class="btn btn-outline-light btn-md m-2" href="https://github.com/shoriful-Islamm" target="_blank">More on GitHub</a>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/inventory/Capture3.PNG" data-lightbox="portfolio" data-title="Inventory & Sales" aria-label="View Inventory & Sales screenshot">
+                                <img src="img/inventory/Capture1.PNG" loading="lazy" alt="Inventory & Sales website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Business software</p>
+                                <h5>Inventory & Sales</h5>
+                                <p class="small">I built the inventory module in Laravel and designed its interface with Bootstrap.</p>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#inventory">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://isms.monirsoft.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
                             </div>
-                        </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/umrah_sheba/Capture2.PNG" data-lightbox="portfolio" data-title="Umrah Sheba" aria-label="View Umrah Sheba screenshot">
+                                <img src="img/umrah_sheba/Capture3.PNG" loading="lazy" alt="Umrah Sheba website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Travel</p>
+                                <h5>Umrah Sheba</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#umrah_sheba">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://umrahsheba.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/tele_market/Capture3.PNG" data-lightbox="portfolio" data-title="Telemarketing System" aria-label="View Telemarketing System screenshot">
+                                <img src="img/tele_market/Capture2.PNG" loading="lazy" alt="Telemarketing System website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Sales operations</p>
+                                <h5>Telemarketing System</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#tele_market">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://tele-marketing.monirsoft.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/muskan_holidays/Capture2.PNG" data-lightbox="portfolio" data-title="Muskan Holidays" aria-label="View Muskan Holidays screenshot">
+                                <img src="img/muskan_holidays/Capture3.PNG" loading="lazy" alt="Muskan Holidays website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Travel</p>
+                                <h5>Muskan Holidays</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#muskan_holidays">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://muskaanholidays.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/jootafootwear/Capture4.PNG" data-lightbox="portfolio" data-title="Joota Footwear" aria-label="View Joota Footwear screenshot">
+                                <img src="img/jootafootwear/Capture2.PNG" loading="lazy" alt="Joota Footwear website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">E-commerce</p>
+                                <h5>Joota Footwear</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#jootafootwear">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://jootafootwear.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/atoztour/Capture2.PNG" data-lightbox="portfolio" data-title="A to Z Tour" aria-label="View A to Z Tour screenshot">
+                                <img src="img/atoztour/Capture3.PNG" loading="lazy" alt="A to Z Tour website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Travel</p>
+                                <h5>A to Z Tour</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#atoztour">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://atoztour.net/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/high_school/Capture2.PNG" data-lightbox="portfolio" data-title="BCBHS School" aria-label="View BCBHS School screenshot">
+                                <img src="img/high_school/Capture3.PNG" loading="lazy" alt="BCBHS School website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Education</p>
+                                <h5>BCBHS School</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#high_school">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="http://bcbhs.airticketbangladesh.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/mrkohinoor/Capture2.PNG" data-lightbox="portfolio" data-title="Mr. Kohinoor Enterprise" aria-label="View Mr. Kohinoor Enterprise screenshot">
+                                <img src="img/mrkohinoor/Capture3.PNG" loading="lazy" alt="Mr. Kohinoor Enterprise website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Business</p>
+                                <h5>Mr. Kohinoor Enterprise</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#mrkohinoor">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://www.mrkohinoorenterprise.com/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/nedo/Capture2.PNG" data-lightbox="portfolio" data-title="Unnayan Sangstha" aria-label="View Unnayan Sangstha screenshot">
+                                <img src="img/nedo/Capture3.PNG" loading="lazy" alt="Unnayan Sangstha website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Community</p>
+                                <h5>Unnayan Sangstha</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#nedo">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://nedobogra.org/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/hdpsbd/Capture2.PNG" data-lightbox="portfolio" data-title="HDPSBD" aria-label="View HDPSBD screenshot">
+                                <img src="img/hdpsbd/Capture3.PNG" loading="lazy" alt="HDPSBD website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Community</p>
+                                <h5>HDPSBD</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#hdpsbd">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://hdpsbd.org/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="work-card">
+                            <a class="work-preview" href="img/emaar_home/Capture1.PNG" data-lightbox="portfolio" data-title="Emaar Homes" aria-label="View Emaar Homes screenshot">
+                                <img src="img/emaar_home/Capture2.PNG" loading="lazy" alt="Emaar Homes website screenshot">
+                                <span class="work-expand" aria-hidden="true">&#x2922;</span>
+                            </a>
+                            <div class="work-copy">
+                                <p class="work-category">Property</p>
+                                <h5>Emaar Homes</h5>
+                                <div class="work-actions">
+                                    <button type="button" data-toggle="modal" data-target="#emaar_home">Project brief <span aria-hidden="true">&rarr;</span></button>
+                                    <a href="https://www.emaarhomes.com.au/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </section>
                 <!-- Portfolio End -->
 
                 <!-- Testimonial Start -->
-                <section class="py-5 border-bottom wow fadeInUp" data-wow-delay="0.1s">
-                    <h1 class="title pb-3 mb-5">Testimonial</h1>
+                <section class="py-5 border-bottom wow fadeInUp" aria-labelledby="testimonial-title" data-wow-delay="0.1s">
+                    <h2 id="testimonial-title" class="title pb-3 mb-4">Testimonial</h2>
                     <div class="owl-carousel testimonial-carousel">
-                        <div class="text-left">
-                            <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
-                            <p class="fs-4 mb-4">Working with Shoriful Islam from IT Sheba Limited was a great experience. His expertise in Laravel helped us build a scalable and secure web platform. He delivered everything on time and exceeded expectations.</p>
-                            <div class="d-flex align-items-center">
-                                <img class="img-fluid" src="img/men.jpeg" style="width: 60px; height: 60px;">
-                                <div class="ps-3">
-                                    <p class="text-primary fs-5 mb-1">Lion Md Monirul Islam</p>
-                                    <i>Founder And CEO, Monir Group</i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="text-left">
-                            <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
-                            <p class="fs-4 mb-4">Shoriful Islam’s work at IT Sheba Limited impressed our entire team. His Laravel skills, attention to detail, and ability to solve critical backend issues made a huge difference in our project's success.</p>
-                            <div class="d-flex align-items-center">
-                                <img class="img-fluid" src="img/men.jpeg" style="width: 60px; height: 60px;">
-                                <div class="ps-3">
-                                    <p class="text-primary fs-5 mb-1">Tanvir Hossain</p>
-                                    <i>Project Manager, DevCore Ltd.</i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="text-left">
-                            <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
-                            <p class="fs-4 mb-4">I’ve worked alongside Shoriful Islam on multiple Laravel-based systems. At IT Sheba Limited, his professionalism, clear communication, and technical know-how consistently stood out.</p>
-                            <div class="d-flex align-items-center">
-                                <img class="img-fluid" src="img/men.jpeg" style="width: 60px; height: 60px;">
-                                <div class="ps-3">
-                                    <p class="text-primary fs-5 mb-1">Shahriar Rahman</p>
-                                    <i>Full-Stack Developer</i>
-                                </div>
-                            </div>
-                        </div>
+                        <figure class="testimonial-card">
+                            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+                            <blockquote>Working with Shoriful Islam from IT Sheba Limited was a great experience. His expertise in Laravel helped us build a scalable and secure web platform. He delivered everything on time and exceeded expectations.</blockquote>
+                            <figcaption>
+                                <span class="testimonial-initials" aria-hidden="true">MI</span>
+                                <span><strong>Lion Md Monirul Islam</strong><small>Founder And CEO, Monir Group</small></span>
+                            </figcaption>
+                        </figure>
+                        <figure class="testimonial-card">
+                            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+                            <blockquote>Shoriful Islam’s work at IT Sheba Limited impressed our entire team. His Laravel skills, attention to detail, and ability to solve critical backend issues made a huge difference in our project's success.</blockquote>
+                            <figcaption>
+                                <span class="testimonial-initials" aria-hidden="true">TH</span>
+                                <span><strong>Tanvir Hossain</strong><small>Project Manager, DevCore Ltd.</small></span>
+                            </figcaption>
+                        </figure>
+                        <figure class="testimonial-card">
+                            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+                            <blockquote>I’ve worked alongside Shoriful Islam on multiple Laravel-based systems. At IT Sheba Limited, his professionalism, clear communication, and technical know-how consistently stood out.</blockquote>
+                            <figcaption>
+                                <span class="testimonial-initials" aria-hidden="true">SR</span>
+                                <span><strong>Shahriar Rahman</strong><small>Full-Stack Developer</small></span>
+                            </figcaption>
+                        </figure>
                     </div>
                 </section>
                 <!-- Testimonial End -->
 
                 <!-- Footer Start -->
                 <section class="wow fadeIn" data-wow-delay="0.1s">
-                    <div class="bg-secondary text-light text-center p-5">
+                    <div class="portfolio-footer bg-secondary text-light text-center p-5">
                         <div class="d-flex justify-content-center mb-4">
-                            <a class="btn btn-secondary btn-square mx-1" href="https://github.com/shoriful-Islamm" target="_blank"><i class="fab fa-github"></i></a>
-                            <a class="btn btn-secondary btn-square mx-1" href="https://www.linkedin.com/in/shoriful-islam-66b9211a7" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                            <a class="btn btn-secondary btn-square mx-1" href="https://www.facebook.com/shoriful.mee" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a class="social-link btn btn-secondary btn-square mx-1" href="https://github.com/shoriful-Islamm" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                            <a class="social-link btn btn-secondary btn-square mx-1" href="https://www.linkedin.com/in/shoriful-islam-66b9211a7" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                            <a class="social-link btn btn-secondary btn-square mx-1" href="https://www.facebook.com/shoriful.mee" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                             <!-- <a class="btn btn-secondary btn-square mx-1" href="#" target="_blank"><i class="fab fa-instagram"></i></a> -->
                         </div>
-                        <p class="m-0">&copy; All Rights Reserved. Designed by <a href>Shoriful Islam</a></p>
+                        <p class="m-0">&copy; All Rights Reserved. Designed by <a href="#page-top">Shoriful Islam</a></p>
                     </div>
                 </section>
                 <!-- Footer End -->
@@ -579,29 +498,30 @@
 
 
         <!-- Modal jootafootwear -->
-        <div class="modal fade" id="jootafootwear" tabindex="-1" role="dialog" aria-labelledby="serviceModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="jootafootwear" tabindex="-1" role="dialog" aria-labelledby="jootaModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="serviceModalLabel">
-                            <i class="bi bi-briefcase-fill me-2"></i>Jootafootwear
-                        </h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">E-commerce</p>
+                            <h2 class="modal-title" id="jootaModalLabel">Jootafootwear</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
-                        <div class="accordion" id="serviceAccordion">
+                        <div class="accordion" id="jootaAccordion">
                             <!-- Overview -->
                             <div class="card mb-2">
-                                <div class="card-header bg-primary" id="headingOne">
+                                <div class="card-header bg-primary" id="joota-headingOne">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white w-100" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true">
+                                        <button class="btn btn-link text-left text-white w-100" type="button" data-toggle="collapse" data-target="#joota-collapseOne" aria-expanded="true" aria-controls="joota-collapseOne">
                                             Overview
                                         </button>
                                     </h6>
                                 </div>
-                                <div id="collapseOne" class="collapse show" data-parent="#serviceAccordion">
+                                <div id="joota-collapseOne" class="collapse show" data-parent="#jootaAccordion">
                                     <div class="card-body bg-secondary text-white">
                                         <p>
                                             This system is a dynamic eCommerce and product management platform built to streamline business operations including admin control, order processing, inventory handling, and site content settings. It provides full control over product configurations and user access under one unified Laravel-based system.
@@ -612,14 +532,14 @@
 
                             <!-- My Role -->
                             <div class="card mb-2">
-                                <div class="card-header bg-primary" id="headingTwo">
+                                <div class="card-header bg-primary" id="joota-headingTwo">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseTwo">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#joota-collapseTwo" aria-expanded="false" aria-controls="joota-collapseTwo">
                                             My Role
                                         </button>
                                     </h6>
                                 </div>
-                                <div id="collapseTwo" class="collapse" data-parent="#serviceAccordion">
+                                <div id="joota-collapseTwo" class="collapse" data-parent="#jootaAccordion">
                                     <div class="card-body bg-secondary text-white">
                                         <p>
                                             As the lead developer, I was responsible for both frontend and backend development. I built major modules like Admin User Management, Product Settings (Size, Color, Tag), and Order Status flows using Laravel, jQuery, and Bootstrap. I also worked closely on role-based access and site-wide settings.
@@ -630,14 +550,14 @@
 
                             <!-- Team Contribution -->
                             <div class="card mb-2">
-                                <div class="card-header bg-primary" id="headingThree">
+                                <div class="card-header bg-primary" id="joota-headingThree">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseThree">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#joota-collapseThree" aria-expanded="false" aria-controls="joota-collapseThree">
                                             Team Contribution
                                         </button>
                                     </h6>
                                 </div>
-                                <div id="collapseThree" class="collapse" data-parent="#serviceAccordion">
+                                <div id="joota-collapseThree" class="collapse" data-parent="#jootaAccordion">
                                     <div class="card-body bg-secondary text-white">
                                         <p>
                                             Collaborated with a small team of frontend designers and QA testers. We maintained code quality through GitHub, conducted frequent code reviews, and followed Agile methods to prioritize features and deliver timely updates.
@@ -648,14 +568,14 @@
 
                             <!-- Technologies Used -->
                             <div class="card mb-2">
-                                <div class="card-header bg-primary" id="headingFour">
+                                <div class="card-header bg-primary" id="joota-headingFour">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFour">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#joota-collapseFour" aria-expanded="false" aria-controls="joota-collapseFour">
                                             Technologies Used
                                         </button>
                                     </h6>
                                 </div>
-                                <div id="collapseFour" class="collapse" data-parent="#serviceAccordion">
+                                <div id="joota-collapseFour" class="collapse" data-parent="#jootaAccordion">
                                     <div class="card-body bg-secondary text-white">
                                         <ul class="list-group list-group-flush">
                                             <li class="list-group-item bg-secondary text-white"><strong>Backend:</strong> Laravel, PHP, MySQL</li>
@@ -669,14 +589,14 @@
 
                             <!-- Key Features -->
                             <div class="card mb-2">
-                                <div class="card-header bg-primary" id="headingFive">
+                                <div class="card-header bg-primary" id="joota-headingFive">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFive">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#joota-collapseFive" aria-expanded="false" aria-controls="joota-collapseFive">
                                             Key Features
                                         </button>
                                     </h6>
                                 </div>
-                                <div id="collapseFive" class="collapse" data-parent="#serviceAccordion">
+                                <div id="joota-collapseFive" class="collapse" data-parent="#jootaAccordion">
                                     <div class="card-body bg-secondary text-white">
                                         <ul class="list-group list-group-flush">
                                             <li class="list-group-item bg-secondary text-white">🧑‍💼 Admin User creation with permission control</li>
@@ -692,14 +612,14 @@
 
                             <!-- Challenges & Solutions -->
                             <div class="card mb-2">
-                                <div class="card-header bg-primary" id="headingSix">
+                                <div class="card-header bg-primary" id="joota-headingSix">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSix">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#joota-collapseSix" aria-expanded="false" aria-controls="joota-collapseSix">
                                             Challenges & Solutions
                                         </button>
                                     </h6>
                                 </div>
-                                <div id="collapseSix" class="collapse" data-parent="#serviceAccordion">
+                                <div id="joota-collapseSix" class="collapse" data-parent="#jootaAccordion">
                                     <div class="card-body bg-secondary text-white">
                                         <p>
                                             One of the key challenges was managing dynamic product properties and multi-level category structures. I resolved this by creating reusable components and database relationships that ensured flexibility and scalability across modules.
@@ -710,14 +630,14 @@
 
                             <!-- Outcome -->
                             <div class="card mb-2">
-                                <div class="card-header bg-primary" id="headingSeven">
+                                <div class="card-header bg-primary" id="joota-headingSeven">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSeven">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#joota-collapseSeven" aria-expanded="false" aria-controls="joota-collapseSeven">
                                             Outcome
                                         </button>
                                     </h6>
                                 </div>
-                                <div id="collapseSeven" class="collapse" data-parent="#serviceAccordion">
+                                <div id="joota-collapseSeven" class="collapse" data-parent="#jootaAccordion">
                                     <div class="card-body bg-secondary text-white">
                                         <p>
                                             The system enabled the business to manage all orders, products, and site content from one place, cutting manual workload by 60%. It also laid the foundation for future eCommerce integration and advanced analytics.
@@ -733,6 +653,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://jootafootwear.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -740,13 +661,14 @@
         </div>
 
         <!-- Modal service-->
-        <div class="modal fade" id="service" tabindex="-1" role="dialog" aria-labelledby="serviceModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="service" tabindex="-1" role="dialog" aria-labelledby="serviceModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="serviceModalLabel">
-                            <i class="bi bi-briefcase-fill me-2"></i>All-in-One Service & Management System
-                        </h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Business software</p>
+                            <h2 class="modal-title" id="serviceModalLabel">All-in-One Service & Management System</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -757,7 +679,7 @@
                             <div class="card mb-2">
                                 <div class="card-header bg-primary" id="headingOne">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white w-100" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true">
+                                        <button class="btn btn-link text-left text-white w-100" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                             Overview
                                         </button>
                                     </h6>
@@ -774,7 +696,7 @@
                             <div class="card mb-2">
                                 <div class="card-header bg-primary" id="headingTwo">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseTwo">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                             My Role
                                         </button>
                                     </h6>
@@ -791,7 +713,7 @@
                             <div class="card mb-2">
                                 <div class="card-header bg-primary" id="headingThree">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseThree">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                             Team Contribution
                                         </button>
                                     </h6>
@@ -808,7 +730,7 @@
                             <div class="card mb-2">
                                 <div class="card-header bg-primary" id="headingFour">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFour">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
                                             Technologies Used
                                         </button>
                                     </h6>
@@ -828,7 +750,7 @@
                             <div class="card mb-2">
                                 <div class="card-header bg-primary" id="headingFive">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFive">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
                                             Key Features
                                         </button>
                                     </h6>
@@ -850,7 +772,7 @@
                             <div class="card mb-2">
                                 <div class="card-header bg-primary" id="headingSix">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSix">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
                                             Challenges & Solutions
                                         </button>
                                     </h6>
@@ -867,7 +789,7 @@
                             <div class="card mb-2">
                                 <div class="card-header bg-primary" id="headingSeven">
                                     <h6 class="mb-0">
-                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSeven">
+                                        <button class="btn btn-link text-left text-white collapsed w-100" type="button" data-toggle="collapse" data-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
                                             Outcome
                                         </button>
                                     </h6>
@@ -887,6 +809,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://services.monirsoft.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -894,13 +817,14 @@
         </div>
 
         <!-- Modal Inventory-->
-        <div class="modal fade" id="inventory" tabindex="-1" role="dialog" aria-labelledby="inventoryModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="inventory" tabindex="-1" role="dialog" aria-labelledby="inventoryModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="inventoryModalLabel">
-                            <i class="bi bi-briefcase-fill me-2"></i>Inventory & Sales Management System(ISMS)
-                        </h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Business software</p>
+                            <h2 class="modal-title" id="inventoryModalLabel">Inventory & Sales Management System(ISMS)</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -1041,6 +965,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://isms.monirsoft.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -1048,11 +973,14 @@
         </div>
 
         <!-- Modal Umrah Sheba-->
-        <div class="modal fade" id="umrah_sheba" tabindex="-1" role="dialog" aria-labelledby="umrahShebaModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="umrah_sheba" tabindex="-1" role="dialog" aria-labelledby="umrahShebaModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="umrahShebaModalLabel">Umrah Sheba</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Travel</p>
+                            <h2 class="modal-title" id="umrahShebaModalLabel">Umrah Sheba</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -1216,6 +1144,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://umrahsheba.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -1223,11 +1152,14 @@
         </div>
 
         <!-- Modal Tele Marketing-->
-        <div class="modal fade" id="tele_market" tabindex="-1" role="dialog" aria-labelledby="teleMarketingModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="tele_market" tabindex="-1" role="dialog" aria-labelledby="teleMarketingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="teleMarketingModalLabel">Tele Marketing System</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Sales operations</p>
+                            <h2 class="modal-title" id="teleMarketingModalLabel">Tele Marketing System</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -1411,6 +1343,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://tele-marketing.monirsoft.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -1418,11 +1351,14 @@
         </div>
 
         <!-- Modal Muskan Holidays-->
-        <div class="modal fade" id="muskan_holidays" tabindex="-1" role="dialog" aria-labelledby="muskanHolidaysModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="muskan_holidays" tabindex="-1" role="dialog" aria-labelledby="muskanHolidaysModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="muskanHolidaysModalLabel">Muskan Holidays</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Travel</p>
+                            <h2 class="modal-title" id="muskanHolidaysModalLabel">Muskan Holidays</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -1671,6 +1607,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://muskaanholidays.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -1678,11 +1615,14 @@
         </div>
 
         <!-- Modal Atoztour -->
-        <div class="modal fade" id="atoztour" tabindex="-1" role="dialog" aria-labelledby="atoztourModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="atoztour" tabindex="-1" role="dialog" aria-labelledby="atoztourModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="atoztourModalLabel">Atoztour</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Travel</p>
+                            <h2 class="modal-title" id="atoztourModalLabel">Atoztour</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -1872,6 +1812,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://atoztour.net/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -1879,11 +1820,14 @@
         </div>
 
         <!-- Modal Bcbhs School-->
-        <div class="modal fade" id="high_school" tabindex="-1" role="dialog" aria-labelledby="highSchoolModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="high_school" tabindex="-1" role="dialog" aria-labelledby="highSchoolModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="highSchoolModalLabel">Bcbhs School</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Education</p>
+                            <h2 class="modal-title" id="highSchoolModalLabel">Bcbhs School</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -2055,6 +1999,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="http://bcbhs.airticketbangladesh.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -2062,11 +2007,14 @@
         </div>
 
         <!-- Modal Mrkohinoorenterprise-->
-        <div class="modal fade" id="mrkohinoor" tabindex="-1" role="dialog" aria-labelledby="mrkohinoorModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="mrkohinoor" tabindex="-1" role="dialog" aria-labelledby="mrkohinoorModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="mrkohinoorModalLabel">Mrkohinoorenterprise</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Business</p>
+                            <h2 class="modal-title" id="mrkohinoorModalLabel">Mrkohinoorenterprise</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -2248,6 +2196,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://www.mrkohinoorenterprise.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -2255,11 +2204,14 @@
         </div>
 
         <!-- Modal Unnayan Sangstha-->
-        <div class="modal fade" id="nedo" tabindex="-1" role="dialog" aria-labelledby="unnayanSangsthaModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="nedo" tabindex="-1" role="dialog" aria-labelledby="unnayanSangsthaModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="unnayanSangsthaModalLabel">Unnayan Sangstha</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Community</p>
+                            <h2 class="modal-title" id="unnayanSangsthaModalLabel">Unnayan Sangstha</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -2430,6 +2382,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://nedobogra.org/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -2437,11 +2390,14 @@
         </div>
 
         <!-- Modal HDPSBD -->
-        <div class="modal fade" id="hdpsbd" tabindex="-1" role="dialog" aria-labelledby="hdpsbdModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="hdpsbd" tabindex="-1" role="dialog" aria-labelledby="hdpsbdModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="hdpsbdModalLabel">Human Development For Poor Society (HDPSBD)</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Community</p>
+                            <h2 class="modal-title" id="hdpsbdModalLabel">Human Development For Poor Society (HDPSBD)</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -2568,17 +2524,21 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://hdpsbd.org/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
         </div>
         <!-- Modal Emaar Homes -->
-        <div class="modal fade" id="emaar_home" tabindex="-1" role="dialog" aria-labelledby="emaarHomesModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
+        <div class="modal fade project-brief" id="emaar_home" tabindex="-1" role="dialog" aria-labelledby="emaarHomesModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content bg-secondary">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="emaarHomesModalLabel">Emaar Homes PTy</h5>
+                        <div class="brief-heading">
+                            <p class="brief-category">Property</p>
+                            <h2 class="modal-title" id="emaarHomesModalLabel">Emaar Homes PTy</h2>
+                        </div>
                         <button type="button" class="close bg-secondary" data-dismiss="modal" aria-label="Close">
                             <span class="text-light" aria-hidden="true">&times;</span>
                         </button>
@@ -2704,6 +2664,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+                        <a class="brief-live" href="https://www.emaarhomes.com.au/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -2714,7 +2675,7 @@
     
 
     <!-- Back to Top -->
-    <a href="#" class="back-to-top"><i class="fa fa-angle-double-up"></i></a>
+    <a href="#page-top" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">&uarr;</span></a>
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
@@ -2732,20 +2693,33 @@
     <script src="js/main.js"></script>
 
     <script>
-        function filterItems(event, category, section) {
-            if (section === 'resume') {
-                const items = document.querySelectorAll('.resume-container .resume-item');
-                items.forEach(item => item.classList.add('d-none'));
-    
-                const buttons = document.querySelectorAll('#resume-filters li');
-                buttons.forEach(button => button.classList.remove('active'));
-    
-                const selectedItems = document.querySelectorAll(`.resume-container .${category}`);
-                selectedItems.forEach(item => item.classList.remove('d-none'));
+        const resumeTabs = Array.from(document.querySelectorAll('#resume [role="tab"]'));
 
-                event.currentTarget.classList.add('active');
+        function selectResumeTab(selected) {
+            for (const tab of resumeTabs) {
+                const active = tab === selected;
+                tab.setAttribute('aria-selected', String(active));
+                tab.tabIndex = active ? 0 : -1;
+                document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
             }
         }
+
+        resumeTabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectResumeTab(tab));
+            tab.addEventListener('keydown', event => {
+                const nextIndex = {
+                    ArrowLeft: (index + resumeTabs.length - 1) % resumeTabs.length,
+                    ArrowRight: (index + 1) % resumeTabs.length,
+                    Home: 0,
+                    End: resumeTabs.length - 1
+                }[event.key];
+                if (nextIndex === undefined) return;
+                event.preventDefault();
+                const next = resumeTabs[nextIndex];
+                selectResumeTab(next);
+                next.focus();
+            });
+        });
     </script>
 </body>
 

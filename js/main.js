@@ -23,13 +23,16 @@
     });
 
 
-    // Typed Initiate
-    if ($('.typed-text-output').length == 1) {
-        var typed_strings = $('.typed-text').text();
-        var typed = new Typed('.typed-text-output', {
-            strings: typed_strings.split(', '),
-            typeSpeed: 100,
-            backSpeed: 20,
+    // Keep the profile title readable when animation is unavailable or reduced.
+    const title = document.querySelector('.profile-role .typed-text-output');
+    if (title && typeof Typed === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const roles = document.querySelector('.profile-role .typed-text').textContent.split(', ');
+        title.textContent = '';
+        new Typed(title, {
+            strings: roles,
+            typeSpeed: 55,
+            backSpeed: 28,
+            backDelay: 2000,
             smartBackspace: false,
             loop: true
         });
